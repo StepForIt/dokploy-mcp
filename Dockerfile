@@ -1,5 +1,5 @@
 # ----- Build Stage -----
-FROM node:lts-alpine AS builder
+FROM node:22-alpine AS builder
 WORKDIR /app
 
 # Install pnpm v9 (stable for Docker)
@@ -15,7 +15,7 @@ COPY src ./src
 RUN pnpm install --frozen-lockfile && pnpm run build
 
 # ----- Production Stage -----
-FROM node:lts-alpine
+FROM node:22-alpine
 WORKDIR /app
 
 # Install pnpm v9
